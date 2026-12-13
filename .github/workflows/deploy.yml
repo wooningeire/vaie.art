@@ -74,6 +74,6 @@ jobs:
                     --exclude=/build/client/media \
                     build package.json node_modules "$DEPLOY_USER@[$DEPLOY_HOST]:vaie.art/current/"
 
-                ssh "$ssh_host" 'sudo -n /usr/bin/systemctl restart $SERVICE_NAME'
+                ssh "$ssh_host" "sudo -n /usr/bin/systemctl restart '$SERVICE_NAME'"
                     
-                ssh "$ssh_host" 'curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:$SERVICE_PORT/ >/dev/null'
+                ssh "$ssh_host" "curl -fsS --retry 5 --retry-connrefused 'http://127.0.0.1:$SERVICE_PORT/' >/dev/null"
