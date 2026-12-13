@@ -71,6 +71,6 @@ jobs:
                     --exclude=/build/client/media \
                     build package.json node_modules "gh-deploy@[$DEPLOY_HOST]:vaie.art/current/"
 
-                ssh "$ssh_host" 'systemctl --user restart vaieart-vaie-art.service'
+                ssh "$ssh_host" 'sudo -n /usr/bin/systemctl restart vaieart-vaie-art.service'
                     
                 ssh "$ssh_host" 'curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:3000/ >/dev/null'
