@@ -1,0 +1,60 @@
+name: Deploy vaie.art
+
+on: workflow_dispatch
+
+permissions:
+    contents: read
+
+concurrency: vaieart-production
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+
+        environment: production
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                persist-credentials: false
+
+            - uses: actions/setup-node@v7
+              with:
+                node-version: "24"
+
+            - uses: pnpm/action-setup@v6
+              with:
+                version: "12.26.0"
+
+            - name: Build
+              run: |
+                pnpm install --frozen-lockfile
+                pnpm build
+                pnpm install --prod --frozen-lockfile --ignore-scripts
+
+            - name: Publish on host
+              env:
+                DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+                DEPLOY_KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+                DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+              run: |
+                umask 077
+
+                
+                mkdir -p ~/.ssh
+                printf "%s\n" "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519
+                printf "%s\n" "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+                printf "Host *\n    BatchMode yes\n    StrictHostKeyChecking yes\n" > ~/.ssh/config
+
+
+                ssh_host="gh-deploy@$DEPLOY_HOST"
+
+                rsync \
+                    -a \
+                    --delay-updates \
+                    --delete-delay \
+                    --exclude=/build/client/media \
+                    build package.json node_modules "gh-deploy@[$DEPLOY_HOST]:vaie.art/current/"
+
+                ssh "$ssh_host" 'systemctl --user restart vaie-art.service'
+                    
+                ssh "$ssh_host" 'curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:3000/ >/dev/null'

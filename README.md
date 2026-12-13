@@ -3,11 +3,11 @@
 Standard SvelteKit project shenanigans:
 
 ```bash
-deno task dev  # for local development
+pnpm dev  # for local development
 ```
 
 ```bash
-deno task build  # to generate a Deno/Node.js bundle
+pnpm build  # to generate a Node.js bundle
 ```
 
 But before you do that:
@@ -15,7 +15,7 @@ But before you do that:
 ## Media hosting
 Host original images in `/media`. The following command converts media for the site (requires Rust):
 ```bash
-deno task convert-media
+pnpm convert-media
 ```
 
 Files under `media/gallery` get full, preview, and thumbnail outputs for the gallery. Other media, such as `media/misc`, gets a single `.webp` output.
