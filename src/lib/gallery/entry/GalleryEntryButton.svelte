@@ -23,7 +23,7 @@ let {
             <!-- TODO: doable wthout inline styles? -->
             <Button
                 buttonStyle="image"
-                style="height: 100%; aspect-ratio: {work.image.thumb.width} / {work.image.thumb.height};"
+                style="height: 100%"
             >
                 <gallery-button-media
                     style:--aspect="{work.image.thumb.width} / {work.image.thumb.height}"
@@ -87,6 +87,9 @@ gallery-button {
     place-items: stretch;
 
     height: 8em;
+    width: 8em;
+    
+    line-height: 1;
 
     > * {
         grid-area: 1/1;
@@ -94,8 +97,8 @@ gallery-button {
 }
 
 a {
-
-    height: 100%;
+    display: grid;
+    place-self: stretch;
 
     opacity: 0.75;
 
@@ -121,11 +124,7 @@ a {
 
 gallery-button-media {
     display: grid;
-
-    height: 100%;
-    aspect-ratio: var(--aspect);
-
-    --aspect: 1 / 1;
+    place-items: center;
 
     > * {
         grid-area: 1/1;
@@ -139,9 +138,10 @@ gallery-button-media {
 
         width: 100%;
         height: 100%;
+        aspect-ratio: 1/1;
 
         &.thumb {
-            object-fit: contain;
+            object-fit: cover;
 
             filter: drop-shadow(0 0 0.25em oklch(0 0 0));
         }

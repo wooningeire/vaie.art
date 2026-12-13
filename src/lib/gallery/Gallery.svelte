@@ -76,6 +76,10 @@ gallery-entry-list-scroller {
     flex-wrap: wrap;
 
     justify-content: center;
-    gap: 0.25em;
+    gap: 0.5em;
+}
+
+gallery-entry-view-container {
+    line-height: 0;
 }
 </style>
