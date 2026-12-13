@@ -1,4 +1,5 @@
 import type { Component } from "svelte";
+import { mediaUrl } from "$/mediaUrl";
 import type { GalleryEntryImageVariants } from "./GalleryEntryImage";
 import type { GalleryTag } from "./GalleryTag";
 
@@ -45,7 +46,11 @@ export class GalleryEntry {
         this.id = id;
         this.label = label;
         this.descShort = descShort;
-        this.image = image;
+        this.image = image === null ? null : {
+            full: { ...image.full, src: mediaUrl(image.full.src) },
+            preview: { ...image.preview, src: mediaUrl(image.preview.src) },
+            thumb: { ...image.thumb, src: mediaUrl(image.thumb.src) },
+        };
         this.href = href ?? `/gallery/${id}`;
         this.tags = tags;
         this.descriptionComponent = descriptionComponent;

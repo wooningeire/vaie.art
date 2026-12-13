@@ -1,6 +1,10 @@
+<script lang="ts">
+import { mediaUrl } from "$/mediaUrl";
+</script>
+
 <background->
     <img
-        src="/media/misc/home-bg-sapphi.webp"
+        src={mediaUrl("/media/misc/home-bg-sapphi.webp")}
         alt="Artwork by Sapphi"
     />
 
