@@ -49,7 +49,6 @@ onMount(onResize);
 <style lang="scss">
 canvas-container {
     display: grid;
-    height: 10em;
 
     > canvas {
         place-items: stretch;

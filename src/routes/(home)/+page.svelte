@@ -1,6 +1,6 @@
 <script lang="ts">
 import { SITENAME } from "$/constants";
-    import SocialLinksConcise from "@/sidenav/SocialLinksConcise.svelte";
+import SocialLinksConcise from "@/sidenav/SocialLinksConcise.svelte";
 
 </script>
 
