@@ -8,6 +8,7 @@ on:
 
 permissions:
     contents: read
+    id-token: write
 
 concurrency: vaieart-production
 
@@ -17,15 +18,18 @@ jobs:
 
         environment: production
         steps:
-            - uses: actions/checkout@v7
+            - name: Checkout repository
+              uses: actions/checkout@v7
               with:
                 persist-credentials: false
 
-            - uses: actions/setup-node@v7
+            - name: Install Node.js
+              uses: actions/setup-node@v7
               with:
                 node-version: "24"
 
-            - uses: pnpm/action-setup@v6
+            - name: Install PNPM
+              uses: pnpm/action-setup@v6
               with:
                 version: "12.26.0"
 
@@ -34,6 +38,14 @@ jobs:
                 pnpm install --frozen-lockfile
                 pnpm build
                 pnpm install --prod --frozen-lockfile --ignore-scripts
+
+            - name: Install Tailscale
+              uses: tailscale/github-action@v4
+              with:
+                oauth-client-id: ${{ vars.TAILSCALE_CLIENT_ID }}
+                audience: ${{ vars.TAILSCALE_AUDIENCE }}
+                tags: "tag:vaieart-ci"
+                ping: "${{ vars.DEPLOY_HOST }}"
 
             - name: Publish on host
               env:
