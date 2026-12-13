@@ -9,6 +9,8 @@ let {
     work: GalleryEntry,
     onClick?: ((event: MouseEvent) => void) | null,
 } = $props();
+
+const image = $derived(work.image!);
 </script>
 
 <gallery-button>
@@ -17,63 +19,59 @@ let {
         rel={work.external ? "external" : null}
         onclick={onClick}
     >
-        {#if work.image === null}
-            <Button style="height: 100%;">{work.label}</Button>
-        {:else}
-            <!-- TODO: doable wthout inline styles? -->
-            <Button
-                buttonStyle="image"
-                style="height: 100%"
+        <!-- TODO: doable wthout inline styles? -->
+        <Button
+            buttonStyle="image"
+            style="height: 100%"
+        >
+            <gallery-button-media
+                style:--aspect="{image.thumb.width} / {image.thumb.height}"
             >
-                <gallery-button-media
-                    style:--aspect="{work.image.thumb.width} / {work.image.thumb.height}"
-                >
-                    {#if work.image.thumb.src.endsWith(".mp4")}
-                        <video
-                            src={work.image.thumb.src}
-                            width={work.image.thumb.width}
-                            height={work.image.thumb.height}
-                            class="bg"
-                            autoplay
-                            loop
-                            muted
-                            playsinline
-                        ></video>
+                {#if image.thumb.src.endsWith(".mp4")}
+                    <video
+                        src={image.thumb.src}
+                        width={image.thumb.width}
+                        height={image.thumb.height}
+                        class="bg"
+                        autoplay
+                        loop
+                        muted
+                        playsinline
+                    ></video>
 
-                        <video
-                            src={work.image.thumb.src}
-                            width={work.image.thumb.width}
-                            height={work.image.thumb.height}
-                            class="thumb"
-                            autoplay
-                            loop
-                            muted
-                            playsinline
-                        ></video>
-                    {:else}
-                        <img
-                            src={work.image.thumb.src}
-                            alt={work.label}
-                            width={work.image.thumb.width}
-                            height={work.image.thumb.height}
-                            class="bg"
-                            loading="lazy"
-                            decoding="async"
-                        />
+                    <video
+                        src={image.thumb.src}
+                        width={image.thumb.width}
+                        height={image.thumb.height}
+                        class="thumb"
+                        autoplay
+                        loop
+                        muted
+                        playsinline
+                    ></video>
+                {:else}
+                    <img
+                        src={image.thumb.src}
+                        alt={work.label}
+                        width={image.thumb.width}
+                        height={image.thumb.height}
+                        class="bg"
+                        loading="lazy"
+                        decoding="async"
+                    />
 
-                        <img
-                            src={work.image.thumb.src}
-                            alt={work.label}
-                            width={work.image.thumb.width}
-                            height={work.image.thumb.height}
-                            class="thumb"
-                            loading="lazy"
-                            decoding="async"
-                        />
-                    {/if}
-                </gallery-button-media>
-            </Button>
-        {/if}
+                    <img
+                        src={image.thumb.src}
+                        alt={work.label}
+                        width={image.thumb.width}
+                        height={image.thumb.height}
+                        class="thumb"
+                        loading="lazy"
+                        decoding="async"
+                    />
+                {/if}
+            </gallery-button-media>
+        </Button>
     </a>
 </gallery-button>
 
@@ -88,7 +86,7 @@ gallery-button {
 
     height: 8em;
     width: 8em;
-    
+
     line-height: 1;
 
     > * {

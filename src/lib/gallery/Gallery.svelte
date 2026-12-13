@@ -15,11 +15,14 @@ let {
 
 const filteredWorks = $derived.by(() => {
     if (galleryState.activeTags.size === 0) {
-        return Object.values(entries);
+        return Object.values(entries)
+            .filter(entry => entry.image !== null);
     }
 
     const filteredWorks: GalleryEntry[] = [];
     for (const entry of Object.values(entries)) {
+        if (entry.image === null) continue;
+
         if (galleryState.activeTags[Symbol.iterator]().every(tag => entry.tags.includes(tag))) {
             filteredWorks.push(entry);
         }
