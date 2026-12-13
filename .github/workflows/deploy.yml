@@ -49,9 +49,12 @@ jobs:
 
             - name: Publish on host
               env:
+                DEPLOY_USER: ${{ vars.DEPLOY_USER }}
                 DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
                 DEPLOY_KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
                 DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+                SERVICE_NAME: ${{ vars.SERVICE_NAME }}
+                SERVICE_PORT: ${{ vars.SERVICE_PORT }}
               run: |
                 umask 077
 
@@ -62,15 +65,15 @@ jobs:
                 printf "Host *\n    BatchMode yes\n    StrictHostKeyChecking yes\n" > ~/.ssh/config
 
 
-                ssh_host="gh-deploy@$DEPLOY_HOST"
+                ssh_host="$DEPLOY_USER@$DEPLOY_HOST"
 
                 rsync \
                     -a \
                     --delay-updates \
                     --delete-delay \
                     --exclude=/build/client/media \
-                    build package.json node_modules "gh-deploy@[$DEPLOY_HOST]:vaie.art/current/"
+                    build package.json node_modules "$DEPLOY_USER@[$DEPLOY_HOST]:vaie.art/current/"
 
-                ssh "$ssh_host" 'sudo -n /usr/bin/systemctl restart vaieart-vaie-art.service'
+                ssh "$ssh_host" 'sudo -n /usr/bin/systemctl restart $SERVICE_NAME'
                     
-                ssh "$ssh_host" 'curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:3000/ >/dev/null'
+                ssh "$ssh_host" 'curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:$SERVICE_PORT/ >/dev/null'
